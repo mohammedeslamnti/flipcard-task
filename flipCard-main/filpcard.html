@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>3D Flip Cards</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+VegovlNE4Z3k9As+X4PpHQv5x0h6YkNf3dL8vIw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0b0d10;
+            color: #e5e7eb;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px 20px;
+        }
+
+        h1 {
+            color: #fafafa;
+            margin-bottom: 50px;
+            font-size: 2.5em;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .card {
+            width: 100%;
+            height: 350px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .card:hover .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+        }
+
+        .card-front {
+            background: #0f172a;
+        }
+
+        .card-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .icon {
+            font-size: 3rem;
+            margin-bottom: 16px;
+            color: #ffffff;
+        }
+
+        .card-front h2 {
+            font-size: 1.8em;
+            color: #f3f4f6;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+
+        .card-front p {
+            color: #9ca3af;
+            text-align: center;
+            font-size: 0.95em;
+        }
+
+        .card-back h3 {
+            font-size: 1.5em;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .card-back p {
+            text-align: center;
+            line-height: 1.6;
+            font-size: 0.95em;
+        }
+
+        .card-back ul {
+            list-style: none;
+            margin-top: 15px;
+        }
+
+        .card-back ul li {
+            padding: 5px 0;
+            font-size: 0.9em;
+        }
+
+        .card-back ul li:before {
+            content: "✓ ";
+            margin-right: 8px;
+            font-weight: bold;
+            color: #86efac;
+        }
+
+        /* Tap to flip on mobile */
+        .card.clicked .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Different gradient colors for each card back */
+        .card:nth-child(1) .card-back {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .card:nth-child(2) .card-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .card:nth-child(3) .card-back {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .card:nth-child(4) .card-back {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .card:nth-child(5) .card-back {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .card:nth-child(6) .card-back {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2em;
+                margin-bottom: 30px;
+            }
+
+            .cards-container {
+                gap: 30px;
+            }
+
+            .card {
+                height: 320px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Hover to Flip Cards</h1>
+    
+    <div class="cards-container">
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon"><i class="fa-solid fa-rocket"></i></div>
+                    <h2>Innovation</h2>
+                    <p>Pushing boundaries</p>
+                </div>
+                <div class="card-back">
+                    <h3>Innovation Details</h3>
+                    <p>We're committed to breakthrough ideas and cutting-edge solutions that transform industries.</p>
+                    <ul>
+                        <li>Creative problem solving</li>
+                        <li>Future-focused approach</li>
+                        <li>Continuous improvement</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon"><i class="fa-regular fa-gem"></i></div>
+                    <h2>Quality</h2>
+                    <p>Excellence in every detail</p>
+                </div>
+                <div class="card-back">
+                    <h3>Quality Standards</h3>
+                    <p>Our dedication to quality ensures that every product meets the highest standards of excellence.</p>
+                    <ul>
+                        <li>Rigorous testing</li>
+                        <li>Premium materials</li>
+                        <li>Expert craftsmanship</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <h2>Strategy</h2>
+                    <p>Smart planning wins</p>
+                </div>
+                <div class="card-back">
+                    <h3>Strategic Approach</h3>
+                    <p>Data-driven strategies and careful planning guide us toward sustainable success.</p>
+                    <ul>
+                        <li>Market analysis</li>
+                        <li>Goal alignment</li>
+                        <li>Risk management</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon"><i class="fa-regular fa-star"></i></div>
+                    <h2>Experience</h2>
+                    <p>User-first design</p>
+                </div>
+                <div class="card-back">
+                    <h3>User Experience</h3>
+                    <p>Creating intuitive, delightful experiences that users love and remember.</p>
+                    <ul>
+                        <li>Intuitive interfaces</li>
+                        <li>Seamless interactions</li>
+                        <li>Accessibility focus</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon"><i class="fa-regular fa-handshake"></i></div>
+                    <h2>Teamwork</h2>
+                    <p>Together we achieve more</p>
+                </div>
+                <div class="card-back">
+                    <h3>Collaboration</h3>
+                    <p>Strong partnerships and collaborative efforts drive our collective success.</p>
+                    <ul>
+                        <li>Open communication</li>
+                        <li>Shared goals</li>
+                        <li>Mutual support</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <div class="icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h2>Performance</h2>
+                    <p>Speed meets reliability</p>
+                </div>
+                <div class="card-back">
+                    <h3>Peak Performance</h3>
+                    <p>Optimized systems and efficient processes deliver results that exceed expectations.</p>
+                    <ul>
+                        <li>Lightning fast</li>
+                        <li>Rock solid stability</li>
+                        <li>Scalable solutions</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Optional: Add click functionality for mobile devices
+        const cards = document.querySelectorAll('.card');
+        
+        cards.forEach(card => {
+            card.addEventListener('click', function() {
+                // Toggle a class for mobile tap interaction
+                this.classList.toggle('clicked');
+            });
+        });
+
+        // Add a subtle entrance animation
+        window.addEventListener('load', () => {
+            cards.forEach((card, index) => {
+                setTimeout(() => {
+                    card.style.opacity = '0';
+                    card.style.transform = 'translateY(20px)';
+                    card.style.transition = 'opacity 0.5s, transform 0.5s';
+                    
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0)';
+                    }, 50);
+                }, index * 100);
+            });
+        });
+    </script>
+</body>
+</html>
